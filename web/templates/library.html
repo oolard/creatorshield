@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreatorShield — Library</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo"><h1>CreatorShield</h1><span>v0.1.0</span></div>
+  <nav>
+    <a class="nav-item" href="/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard
+    </a>
+    <a class="nav-item" href="/register">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Register Work
+    </a>
+    <a class="nav-item active" href="/library">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Library
+    </a>
+    <a class="nav-item" href="/detect">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Detect
+    </a>
+    <a class="nav-item" href="/settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings
+    </a>
+  </nav>
+  <div class="sidebar-footer"><div id="sidebar-identity"></div></div>
+</aside>
+<main class="main">
+  <div class="page-header flex items-center">
+    <div>
+      <h2>Library</h2>
+      <p>All your registered creative works.</p>
+    </div>
+    <div class="ml-auto flex gap-2">
+      <a href="/api/export?fmt=json" class="btn btn-ghost btn-sm">Export JSON</a>
+      <a href="/api/export?fmt=csv"  class="btn btn-ghost btn-sm">Export CSV</a>
+      <a href="/register" class="btn btn-primary btn-sm">+ Register</a>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Search by title, creator, tags…" class="form-group" style="margin:0;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13.5px;outline:none">
+    <button class="btn btn-ghost" id="search-btn">Search</button>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Size</th>
+            <th>Registered</th>
+            <th>Blockchain</th>
+            <th>SHA-256</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="lib-body">
+          <tr><td colspan="7"><div class="empty-state"><p>Loading…</p></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Detail drawer -->
+  <div id="drawer" style="display:none;position:fixed;top:0;right:0;bottom:0;width:420px;background:white;border-left:1px solid var(--border);box-shadow:-4px 0 24px rgba(0,0,0,.1);z-index:200;overflow-y:auto;padding:24px">
+    <div class="flex items-center" style="margin-bottom:20px">
+      <h3 style="font-size:16px;font-weight:700" id="drawer-title"></h3>
+      <button class="btn btn-ghost btn-sm ml-auto" onclick="closeDrawer()">✕</button>
+    </div>
+    <div id="drawer-body"></div>
+  </div>
+  <div id="drawer-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:199" onclick="closeDrawer()"></div>
+</main>
+<div id="toast-container"></div>
+<script src="/static/js/app.js"></script>
+<script>
+let allWorks = [];
+
+function ext(filename) {
+  if (!filename) return '—';
+  const parts = filename.split('.');
+  return parts.length > 1 ? parts.pop().toUpperCase() : 'FILE';
+}
+
+function fmtSize(bytes) {
+  if (!bytes) return '—';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1024/1024).toFixed(1) + ' MB';
+}
+
+function renderTable(works) {
+  const tbody = document.getElementById('lib-body');
+  if (!works.length) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <h3>No works found</h3><p>Try a different search or <a href="/register" style="color:var(--accent)">register a work</a>.</p>
+    </div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = works.map(w => {
+    const fp = w.fingerprints || {};
+    return `<tr style="cursor:pointer" onclick="openDrawer('${w.sha256}')">
+      <td><span style="font-weight:600">${w.title || '—'}</span><br><span class="text-xs text-muted">${w.filename || ''}</span></td>
+      <td><span class="badge badge-gray">${ext(w.filename)}</span></td>
+      <td class="text-sm text-muted">${fmtSize(fp.size_bytes)}</td>
+      <td class="text-sm text-muted">${relativeTime(w.registered_at)}</td>
+      <td>${otsBadge(w.ots_status)}</td>
+      <td><span class="mono">${shortHash(w.sha256)}</span></td>
+      <td onclick="event.stopPropagation()">
+        <a href="/api/cert/${w.sha256}" class="btn btn-ghost btn-sm" target="_blank">Cert ↓</a>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+async function loadLibrary(q = '') {
+  const url = q ? `/api/works?q=${encodeURIComponent(q)}` : '/api/works';
+  allWorks = await fetch(url).then(r => r.json());
+  renderTable(allWorks);
+}
+
+async function openDrawer(sha256) {
+  const w = await fetch(`/api/works/${sha256}`).then(r => r.json());
+  const fp = w.fingerprints || {};
+  document.getElementById('drawer-title').textContent = w.title || w.filename;
+  document.getElementById('drawer-body').innerHTML = `
+    <div class="result-row"><div class="rk">File</div><div class="rv">${w.filename || '—'}</div></div>
+    <div class="result-row"><div class="rk">Creator</div><div class="rv">${w.creator || '—'}</div></div>
+    <div class="result-row"><div class="rk">Registered</div><div class="rv">${w.registered_at?.slice(0,19).replace('T',' ') || '—'}</div></div>
+    <div class="result-row"><div class="rk">OTS Status</div><div class="rv">${otsBadge(w.ots_status)}</div></div>
+    ${w.description ? `<div class="result-row"><div class="rk">Description</div><div class="rv">${w.description}</div></div>` : ''}
+    <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+    <div class="result-row"><div class="rk">SHA-256</div><div class="rv mono" style="word-break:break-all;font-size:11px">${w.sha256}</div></div>
+    ${fp.perceptual_hash ? `<div class="result-row"><div class="rk">pHash</div><div class="rv mono">${fp.perceptual_hash}</div></div>` : ''}
+    ${fp.word_count ? `<div class="result-row"><div class="rk">Words</div><div class="rv">${fp.word_count.toLocaleString()}</div></div>` : ''}
+    <div class="result-row"><div class="rk">Size</div><div class="rv">${fmtSize(fp.size_bytes)}</div></div>
+    <div style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap">
+      <a href="/api/cert/${w.sha256}" class="btn btn-primary btn-sm" target="_blank">Download Certificate</a>
+      <a href="https://opentimestamps.org/cgi-bin/stamp.cgi?sha256=${w.sha256}" class="btn btn-ghost btn-sm" target="_blank">Verify OTS ↗</a>
+    </div>`;
+  document.getElementById('drawer').style.display = 'block';
+  document.getElementById('drawer-overlay').style.display = 'block';
+}
+
+function closeDrawer() {
+  document.getElementById('drawer').style.display = 'none';
+  document.getElementById('drawer-overlay').style.display = 'none';
+}
+
+document.getElementById('search-btn').addEventListener('click', () => {
+  loadLibrary(document.getElementById('search-input').value.trim());
+});
+document.getElementById('search-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') loadLibrary(e.target.value.trim());
+});
+
+loadLibrary();
+</script>
+</body>
+</html>

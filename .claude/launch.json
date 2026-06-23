@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "creatorshield-web",
+      "runtimeExecutable": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+      "runtimeArgs": ["-m", "uvicorn", "web.server:app", "--host", "0.0.0.0", "--port", "8742", "--reload"],
+      "port": 8742
+    }
+  ]
+}

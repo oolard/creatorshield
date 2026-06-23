@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreatorShield — Dashboard</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h1>CreatorShield</h1>
+    <span>v0.1.0</span>
+  </div>
+  <nav>
+    <a class="nav-item active" href="/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </a>
+    <a class="nav-item" href="/register">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      Register Work
+    </a>
+    <a class="nav-item" href="/library">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Library
+    </a>
+    <a class="nav-item" href="/detect">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Detect
+    </a>
+    <a class="nav-item" href="/settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div id="sidebar-identity"></div>
+  </div>
+</aside>
+<main class="main">
+  <div class="page-header">
+    <h2>Dashboard</h2>
+    <p>Your creative works, protected on the Bitcoin blockchain.</p>
+  </div>
+
+  <div class="stats-grid" id="stats-grid">
+    <div class="stat-card">
+      <div class="label">Total Works</div>
+      <div class="value" id="stat-total">—</div>
+      <div class="sub">registered</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Confirmed</div>
+      <div class="value" id="stat-confirmed" style="color:var(--green)">—</div>
+      <div class="sub">on Bitcoin blockchain</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Pending</div>
+      <div class="value" id="stat-pending" style="color:var(--yellow)">—</div>
+      <div class="sub">awaiting confirmation</div>
+    </div>
+    <div class="stat-card" id="stat-identity-card">
+      <div class="label">Creator</div>
+      <div class="value" id="stat-name" style="font-size:18px;margin-top:6px">—</div>
+      <div class="sub" id="stat-email">—</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>Recent Works</h3>
+      <a href="/register" class="btn btn-primary btn-sm">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        Register
+      </a>
+    </div>
+    <div class="table-wrap">
+      <table id="recent-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>File</th>
+            <th>Registered</th>
+            <th>Blockchain</th>
+            <th>SHA-256</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="recent-body">
+          <tr><td colspan="6"><div class="empty-state"><p>Loading…</p></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2 mt-8">
+    <div class="card card-body">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:12px">What CreatorShield does</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+        <li class="flex gap-2 items-center text-sm"><span style="color:var(--green);font-size:16px">✓</span> Cryptographic SHA-256 + perceptual fingerprint of every file</li>
+        <li class="flex gap-2 items-center text-sm"><span style="color:var(--green);font-size:16px">✓</span> Timestamp anchored to Bitcoin via OpenTimestamps</li>
+        <li class="flex gap-2 items-center text-sm"><span style="color:var(--green);font-size:16px">✓</span> Ed25519 creator signature — your key, your proof</li>
+        <li class="flex gap-2 items-center text-sm"><span style="color:var(--green);font-size:16px">✓</span> PDF Certificate of Creative Origin</li>
+        <li class="flex gap-2 items-center text-sm"><span style="color:var(--green);font-size:16px">✓</span> Similarity detection against your registry</li>
+      </ul>
+    </div>
+    <div class="card card-body">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:12px">Next steps</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+        <li class="flex gap-2 text-sm" style="align-items:flex-start"><span style="color:var(--accent);font-weight:700;min-width:20px">1.</span> <span>Register your existing works before they appear in any AI training dataset</span></li>
+        <li class="flex gap-2 text-sm" style="align-items:flex-start"><span style="color:var(--accent);font-weight:700;min-width:20px">2.</span> <span>Use Detect to check if a suspect file matches your registered works</span></li>
+        <li class="flex gap-2 text-sm" style="align-items:flex-start"><span style="color:var(--accent);font-weight:700;min-width:20px">3.</span> <span>Export your registry JSON for your PRO or legal team</span></li>
+        <li class="flex gap-2 text-sm" style="align-items:flex-start"><span style="color:var(--accent);font-weight:700;min-width:20px">4.</span> <span>Share certificates as court-admissible proof of prior creation</span></li>
+      </ul>
+    </div>
+  </div>
+</main>
+<div id="toast-container"></div>
+<script src="/static/js/app.js"></script>
+<script>
+async function loadDashboard() {
+  const [stats, works] = await Promise.all([
+    fetch('/api/stats').then(r => r.json()),
+    fetch('/api/works').then(r => r.json()),
+  ]);
+
+  document.getElementById('stat-total').textContent     = stats.total;
+  document.getElementById('stat-confirmed').textContent = stats.confirmed;
+  document.getElementById('stat-pending').textContent   = stats.pending;
+
+  if (stats.identity) {
+    document.getElementById('stat-name').textContent  = stats.identity.name;
+    document.getElementById('stat-email').textContent = stats.identity.email;
+    document.getElementById('sidebar-identity').innerHTML = `
+      <div class="identity-chip">
+        <div class="name">${stats.identity.name}</div>
+        <div class="email">${stats.identity.email}</div>
+      </div>`;
+  }
+
+  const tbody = document.getElementById('recent-body');
+  if (!works.length) {
+    tbody.innerHTML = `<tr><td colspan="6">
+      <div class="empty-state">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <h3>No works registered yet</h3>
+        <p>Go to <a href="/register" style="color:var(--accent)">Register Work</a> to protect your first file.</p>
+      </div>
+    </td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = works.slice(0, 10).map(w => `
+    <tr>
+      <td><span style="font-weight:600">${w.title || '—'}</span></td>
+      <td><span class="text-muted text-sm">${w.filename || '—'}</span></td>
+      <td><span class="text-sm text-muted">${relativeTime(w.registered_at)}</span></td>
+      <td>${otsBadge(w.ots_status)}</td>
+      <td><span class="mono">${shortHash(w.sha256)}</span></td>
+      <td>
+        <a href="/api/cert/${w.sha256}" class="btn btn-ghost btn-sm" target="_blank">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Cert
+        </a>
+      </td>
+    </tr>
+  `).join('');
+}
+
+loadDashboard();
+</script>
+</body>
+</html>
